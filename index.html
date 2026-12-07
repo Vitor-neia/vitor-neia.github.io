@@ -300,6 +300,13 @@ const PERFIL = {
   ],
   projetos: [
     {
+      titulo: "Fundos Imobiliários: DY alto significa bom investimento?",
+      texto: "Análise dos fundos imobiliários negociados na bolsa com dados abertos da CVM. Modelagem e consultas em PostgreSQL (CTEs, window functions, view consolidada), tratamento de outliers, amortizações e grupamentos de cotas, e dashboard em Power BI com 4 abas e screener de fundos.",
+      resultado: "Resultado: 29 fundos pagaram em média 0,90% ao mês, mas perderam mais de 5% do valor da cota, com retorno total mediano de -0,9%. Os 33 que pagaram parecido (0,97%) e preservaram a cota tiveram +9,8%.",
+      tags: ["SQL", "PostgreSQL", "Power BI", "DAX"],
+      links: [["Ver código", "https://github.com/Vitor-neia/projeto-fiis-cvm"], ["Ver dashboard (PDF)", "https://github.com/Vitor-neia/projeto-fiis-cvm/blob/main/dashboard/dashboard_fiis.pdf"]]
+    },
+    {
       titulo: "Análise de vendas de e-commerce",
       texto: "Projeto em SQL para consultas de negócios em um banco de dados de vendas e-commerce. Os gráficos e relatórios visuais foram acoplados como um complemento de Business Intelligence para traduzir resultados e auxiliar nas tomadas de decisões.",
       resultado: "Resultado: em 5.000 pedidos (R$ 5,1 mi, ticket médio de R$ 1.021,96), Eletrônicos e Roupas somam cerca de dois terços da receita, e o prazo de entrega (~6 dias) não tem relação com a nota de satisfação (correlação ≈ -0,02).",
