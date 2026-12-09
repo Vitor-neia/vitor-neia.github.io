@@ -3,7 +3,14 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Portfólio de Dados</title>
+<title>Vitor Augusto Neias | Portfólio de Dados</title>
+<meta name="description" content="Estudante de Ciência de Dados (Fatec Ourinhos) em busca de estágio em Análise de Dados, BI ou Engenharia de Dados. Projetos com SQL, PostgreSQL, Python e Power BI.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://www.vitorneiadata.com.br/">
+<meta property="og:title" content="Vitor Augusto Neias | Portfólio de Dados">
+<meta property="og:description" content="Estudante de Ciência de Dados (Fatec Ourinhos) em busca de estágio. Projetos com SQL, PostgreSQL, Python e Power BI.">
+<meta property="og:image" content="https://www.vitorneiadata.com.br/img/foto-perfil.jpeg">
+<meta name="twitter:card" content="summary">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=IBM+Plex+Sans:wght@400;500&family=IBM+Plex+Mono:wght@400;500&display=swap">
 <style>
 [hidden] { display: none !important; }
@@ -274,16 +281,18 @@ footer { border-top: 1px solid var(--line); padding-block: 28px 40px; font-famil
 const PERFIL = {
   nome: "Vitor Augusto Neias",
   cargo: "Dados · Estágio / Vaga júnior",
-  resumo: "Estudante de Ciência de Dados com foco em análise de dados. Gosto de transformar bases de dados confusas em respostas claras para quem precisa decidir.",
+  resumo: "Estudante de Ciência de Dados na Fatec Ourinhos. Transformo bases de dados confusas em respostas claras para quem precisa decidir, com SQL, Python e Power BI.",
   sobre: [
-    "Profissional em formação em Ciência de Dados com foco em Análise de Dados e Business Intelligence",
-    "Busco no momento um estágio ou vaga júnior em análise de dados, onde possa aplicar SQL, Python, PowerBI e aprender com um time."
+    "Passei cinco anos no varejo, como repositor e depois como promotor de vendas atendendo 19 supermercados. Coletava todos os dias dados de estoque, preço, ruptura e concorrência, e foi ali que vi que uma boa decisão depende de dado bem organizado.",
+    "Hoje curso Ciência de Dados na Fatec Ourinhos e desenvolvo projetos de ponta a ponta: SQL (PostgreSQL) para estruturar e consultar dados, Python (Pandas, SciPy, statsmodels) para limpeza, análise exploratória e estatística, e Power BI (DAX e Power Query) para dashboards com KPIs.",
+    "Busco um estágio em Análise de Dados, BI ou Engenharia de Dados. Estudo à noite e tenho disponibilidade para estágio de 6 h durante o dia, remoto, híbrido ou presencial."
   ],
   fatos: [
     ["Local", "Jacarezinho, PR"],
-    ["Formação", "Ciência de Dados, Fatec-Ourinhos, Dez/28"],
+    ["Formação", "Tecnólogo em Ciência de Dados, Fatec Ourinhos (conclusão em dez/2028)"],
+    ["Experiência", "5 anos no varejo com dados de estoque, preço e ruptura"],
     ["Idiomas", "Português (nativo), Inglês (intermediário), Espanhol (básico a intermediário)"],
-    ["Busca", "Estágio ou vaga júnior em dados"]
+    ["Busca", "Estágio em Análise de Dados, BI ou Engenharia de Dados"]
   ],
   linkedin: "https://www.linkedin.com/in/vitor-augusto-neias-278a91210/",
   github: "https://github.com/Vitor-neia",
@@ -291,12 +300,12 @@ const PERFIL = {
   /* Caminho da sua foto no site publicado, por exemplo "foto.jpg". Deixe "" para usar o seletor de prévia. */
   FOTO_URL: "img/foto-perfil.jpeg",
   habilidades: [
-    ["SQL", 3, "Consultas com JOIN, agregações e subconsultas nos projetos 1 "],
-    ["Python (Pandas)", 3, "Limpeza e análise exploratória de dados"],
+    ["SQL (PostgreSQL e SQLite)", 3, "JOINs, CTEs, funções de janela e PERCENTILE_CONT (FIIs, e-commerce, mercado automotivo)"],
+    ["Python (Pandas)", 3, "Limpeza, análise exploratória e consumo de APIs (Itaú vs CDI, Projeto Integrador II)"],
+    ["Power BI", 3, "Dashboards com DAX e Power Query (FIIs, e-commerce, mercado automotivo)"],
+    ["Estatística", 3, "Testes de hipótese, correlação e regressão logística com SciPy e statsmodels (Projeto Integrador II)"],
     ["Excel", 4, "Tabelas dinâmicas, fórmulas e painéis"],
-    ["Power BI", 3, "Dashboard de indicadores (projeto 1)"],
-    ["Git e GitHub", 2, "Versionamento dos meus projetos"],
-    ["Estatística básica", 3, "Média, mediana, correlação e testes de hipóteses"]
+    ["Git e GitHub", 2, "Versionamento e documentação de todos os projetos"]
   ],
   projetos: [
     {
@@ -305,6 +314,13 @@ const PERFIL = {
       resultado: "Resultado: 29 fundos pagaram em média 0,90% ao mês, mas perderam mais de 5% do valor da cota, com retorno total mediano de -0,9%. Os 33 que pagaram parecido (0,97%) e preservaram a cota tiveram +9,8%.",
       tags: ["SQL", "PostgreSQL", "Power BI", "DAX"],
       links: [["Ver código", "https://github.com/Vitor-neia/projeto-fiis-cvm"], ["Ver dashboard (PDF)", "https://github.com/Vitor-neia/projeto-fiis-cvm/blob/main/dashboard/dashboard_fiis.pdf"]]
+    },
+    {
+      titulo: "Projeto Integrador II: Análise Diagnóstica de Intrusão de Rede",
+      texto: "Projeto em grupo da Fatec Ourinhos: análise exploratória e diagnóstica de 25.192 conexões de rede para entender o que diferencia o tráfego normal de um ataque. Pareto, correlação de Spearman, V de Cramér, Mann-Whitney, regressão logística explicativa, Ishikawa e 5 Porquês.",
+      resultado: "Resultado: 3 de 12 combinações protocolo × flag concentram 85,4% dos ataques. O ICMP teve o maior efeito isolado (odds ratio de 29,2), e a flag REJ perdeu efeito quando controlada pelas demais variáveis (p = 0,354).",
+      tags: ["Python", "Pandas", "SciPy", "statsmodels", "Estatística"],
+      links: [["Ver código", "https://github.com/Vitor-neia/analise-intrusao-rede"]]
     },
     {
       titulo: "Análise de vendas de e-commerce",
@@ -317,7 +333,7 @@ const PERFIL = {
       titulo: "Análise de Desempenho e Indicadores - Itaú Unibanco (ITUB4)",
       texto: "Este projeto é uma análise financeira aprofundada das ações do Itaú (ITUB4), estruturada para cobrir três pilares essenciais do mercado financeiro: Análise Técnica, Rentabilidade Comparada e Análise Fundamentalista.",
       resultado: "Resultado: em 12 meses, o Itaú terminou em 138,0 contra 114,7 do CDI em base 100, mas com muito mais risco (chegou a 155,8 e devolveu parte do ganho). ROE de 21,59% e P/L de ≈ 10x.",
-      tags: ["Python", "Numpy", "Seaborn", "Matplotlib", "Plotly", "Apis"],
+      tags: ["Python", "NumPy", "Seaborn", "Matplotlib", "Plotly", "APIs"],
       links: [["Ver código", "https://github.com/Vitor-neia/itau-itub4-vs-cdi"]]
     },
     {
@@ -333,7 +349,8 @@ const PERFIL = {
     ["Python para Análise de Dados", "Udemy", "17 h", "2026"],
     ["Power BI do básico ao avançado", "Udemy", "10 h", "2026"],
     ["Excel do Básico ao Avançado", "Udemy", "28,5 h", "2025"],
-    ["Git e GitHub do Básico ao Avançado", "Udemy", "9,5 h", "2026" ]
+    ["Git e GitHub do Básico ao Avançado", "Udemy", "9,5 h", "2026"],
+    ["Python 3, Mundo 1", "Curso em Vídeo", "40 h", "2025"]
   ]
 };
 /* ============================================================ */
@@ -351,7 +368,7 @@ function h(tag, props, ...kids) {
 const $ = id => document.getElementById(id);
 const ext = (a) => { a.target = "_blank"; a.rel = "noopener"; return a; };
 
-document.title = "Portfólio de " + PERFIL.nome.split(" ")[0];
+document.title = PERFIL.nome + " | Portfólio de Dados";
 $("marca").textContent = PERFIL.nome.toLowerCase().replace(/\s+/g, ".") + " / dados";
 $("cargo").textContent = PERFIL.cargo;
 $("nome").textContent = PERFIL.nome;
