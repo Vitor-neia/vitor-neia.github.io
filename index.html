@@ -263,8 +263,8 @@ footer { border-top: 1px solid var(--line); padding-block: 28px 40px; font-famil
       <table>
         <thead><tr><th>Ferramenta</th><th>Onde usei</th></tr></thead>
         <tbody>
-          <tr><td>SQL (PostgreSQL e SQLite)</td><td>CTEs, funções de janela, PERCENTILE_CONT e view consolidada (FIIs); agregações e tratamento de nulos (e-commerce, mercado automotivo)</td></tr>
-          <tr><td>Python (pandas)</td><td>Limpeza, análise exploratória e consumo de APIs (Itaú vs CDI, Projeto Integrador II)</td></tr>
+          <tr><td>SQL (PostgreSQL e SQLite)</td><td>CTEs, funções de janela, PERCENTILE_CONT e view consolidada (FIIs); modelo em estrela, JOINs e funções de janela (e-commerce); agregações e tratamento de nulos (mercado automotivo)</td></tr>
+          <tr><td>Python (pandas)</td><td>Limpeza, análise exploratória e consumo de APIs (Itaú vs CDI, Projeto Integrador II); carga do banco e testes com pytest (e-commerce)</td></tr>
           <tr><td>Power BI</td><td>Dashboards com Power Query e DAX (FIIs, e-commerce, mercado automotivo)</td></tr>
           <tr><td>Estatística</td><td>Testes de hipótese, correlação e regressão logística com SciPy e statsmodels (Projeto Integrador II)</td></tr>
           <tr><td>Git e GitHub</td><td>Versionamento e documentação de todos os projetos</td></tr>
@@ -308,10 +308,10 @@ footer { border-top: 1px solid var(--line); padding-block: 28px 40px; font-famil
       <article class="proj">
         <figure><img src="img/projetos/ecommerce-visao-geral.jpg" alt="Página Visão Geral do dashboard de vendas de e-commerce" loading="lazy" width="1000" height="596"></figure>
         <h3>Vendas, logística e satisfação em e-commerce</h3>
-        <p>Consultas SQL de faturamento por categoria, região, cliente e meio de pagamento em 5.000 pedidos, e dashboard em Power BI de 3 páginas.</p>
-        <div class="resultado">Resultado: Eletrônicos e Roupas somam cerca de dois terços da receita, e o prazo de entrega não tem relação com a nota de satisfação (correlação ≈ -0,02).</div>
+        <p>5.000 pedidos reorganizados em modelo estrela no SQLite (uma tabela fato e quatro dimensões). Oito consultas com JOINs, CTEs e funções de janela (RANK, ROW_NUMBER, NTILE, LAG e soma acumulada), conferidas por 11 testes com pytest no GitHub Actions, e dashboard em Power BI de 3 páginas.</p>
+        <div class="resultado">Resultado: a consulta de qualidade mostrou que a base é gerada (um pedido por dia durante 14 anos, com datas até 2035). Eletrônicos lidera a receita nas 4 regiões, e o prazo de entrega não tem relação com a nota (correlação de -0,018).</div>
         <p class="aviso-base">Base sintética (fictícia) do Kaggle, usada para praticar SQL e Power BI. Os resultados não representam uma operação real.</p>
-        <ul class="tags"><li>SQL</li><li>SQLite</li><li>Power BI</li></ul>
+        <ul class="tags"><li>SQL</li><li>SQLite</li><li>Python</li><li>pytest</li><li>Power BI</li></ul>
         <div class="links"><a href="https://github.com/Vitor-neia/sql-ecommerce-sales" target="_blank" rel="noopener">Ver código e dashboard ↗</a></div>
       </article>
 
