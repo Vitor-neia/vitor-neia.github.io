@@ -127,20 +127,14 @@ h1 {
 .foto {
   position: relative; display: block; width: 100%; aspect-ratio: 4 / 5;
   background: var(--accent-soft); border: 1px solid var(--fg);
-  cursor: pointer; overflow: hidden; padding: 0;
+  overflow: hidden; padding: 0;
 }
 .foto img { width: 100%; height: 100%; object-fit: cover; display: block; }
-.foto .vazio {
-  position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px;
-  font-family: var(--font-mono); font-size: 13px; color: var(--muted); text-align: center; padding: 16px;
-}
-.foto .vazio strong { font-family: var(--font-display); font-size: 3.5rem; color: var(--accent); line-height: 1; }
 .foto::before, .foto::after {
   content: ""; position: absolute; width: 18px; height: 18px; border: 2px solid var(--accent); z-index: 2; pointer-events: none;
 }
 .foto::before { top: 8px; left: 8px; border-right: 0; border-bottom: 0; }
 .foto::after { bottom: 8px; right: 8px; border-left: 0; border-top: 0; }
-.dica-foto { font-family: var(--font-mono); font-size: 12px; color: var(--muted); margin: 8px 0 0; }
 
 /* Seções */
 section { padding-block: 48px; border-top: 1px solid var(--line); }
@@ -163,9 +157,6 @@ th, td { text-align: left; padding: 12px 14px; border-bottom: 1px solid var(--li
 tr:last-child td { border-bottom: 0; }
 th { font-family: var(--font-mono); font-size: 12px; font-weight: 500; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); background: var(--bg); }
 td.num { font-family: var(--font-mono); font-variant-numeric: tabular-nums; white-space: nowrap; }
-.nivel { display: inline-flex; gap: 3px; vertical-align: middle; }
-.nivel i { width: 14px; height: 6px; background: var(--line); display: block; }
-.nivel i.on { background: var(--accent); }
 
 /* Projetos */
 .projetos { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: 20px; }
@@ -196,48 +187,73 @@ footer { border-top: 1px solid var(--line); padding-block: 28px 40px; font-famil
   html { scroll-behavior: auto; }
   .btn { transition: none; }
 }
+
+/* Projetos: imagem, aviso de base sintética */
+.proj figure { margin: -22px -22px 0; border-bottom: 1px solid var(--line); background: #fff; }
+.proj figure img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: contain; }
+.proj .aviso-base { font-family: var(--font-mono); font-size: 12px; color: var(--muted); border-left: 3px solid var(--line); padding: 2px 0 2px 10px; margin: 0; }
+.proj.destaque { border-color: var(--accent); }
+
+/* Experiência e formação */
+.linha-tempo { display: grid; gap: 16px; }
+.item { background: var(--surface); border: 1px solid var(--line); padding: 18px 22px; }
+.item .topo { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 16px; align-items: baseline; }
+.item h3 { font-family: var(--font-display); font-size: 1.15rem; margin: 0; }
+.item .quando { font-family: var(--font-mono); font-size: 13px; color: var(--muted); white-space: nowrap; }
+.item .onde { margin: 2px 0 10px; color: var(--muted); font-size: 15px; }
+.item ul { margin: 0; padding-left: 18px; }
+.item li { margin-bottom: 6px; max-width: 75ch; }
+.subtitulo { font-family: var(--font-display); font-size: 1.2rem; margin: 32px 0 14px; }
 </style>
 </head>
 <body>
 <div class="wrap">
-  <div class="aviso" id="aviso"></div>
 
   <nav class="nav" aria-label="Seções">
-    <span class="marca" id="marca"></span>
+    <span class="marca">vitor.augusto.neias / dados</span>
     <ul>
       <li><a href="#sobre">Sobre</a></li>
       <li><a href="#habilidades">Habilidades</a></li>
       <li><a href="#projetos">Projetos</a></li>
-      <li><a href="#cursos">Cursos</a></li>
+      <li><a href="#experiencia">Experiência</a></li>
+      <li><a href="#formacao">Formação</a></li>
       <li><a href="#contato">Contato</a></li>
     </ul>
   </nav>
 
   <header class="hero">
     <div>
-      <p class="eyebrow" id="cargo"></p>
-      <h1 id="nome"></h1>
-      <p class="lead" id="resumo"></p>
+      <p class="eyebrow">Dados · Estágio / Vaga júnior</p>
+      <h1>Vitor Augusto Neias</h1>
+      <p class="lead">Estudante de Ciência de Dados na Fatec Ourinhos. Uso SQL, Python e Power BI para responder perguntas de negócio com dados reais, e trago quase 5 anos de experiência no varejo.</p>
       <div class="botoes">
-        <a class="btn primario" id="btn-linkedin" href="#" target="_blank" rel="noopener">LinkedIn ↗</a>
-        <a class="btn" id="btn-github" href="#" target="_blank" rel="noopener">GitHub ↗</a>
+        <a class="btn primario" href="https://drive.google.com/file/d/1n2J5XXW41C3PUGhksLyvJvGCDCzTsXDA/view" target="_blank" rel="noopener">Baixar currículo (PDF) ↗</a>
+        <a class="btn" href="https://www.linkedin.com/in/vitor-augusto-neias-278a91210/" target="_blank" rel="noopener">LinkedIn ↗</a>
+        <a class="btn" href="https://github.com/Vitor-neia" target="_blank" rel="noopener">GitHub ↗</a>
       </div>
     </div>
     <div class="foto-box">
-      <label class="foto" for="foto-input" id="foto" title="Clique para escolher sua foto">
-        <span class="vazio" id="foto-vazio"><strong id="iniciais">SN</strong>Clique para<br>escolher sua foto</span>
-        <img id="foto-img" alt="" hidden>
-      </label>
-      <input type="file" id="foto-input" accept="image/*" hidden>
-      <p class="dica-foto">Prévia local. No site publicado, use o arquivo da foto (veja FOTO_URL).</p>
+      <div class="foto">
+        <img src="img/foto-perfil.jpeg" alt="Foto de Vitor Augusto Neias">
+      </div>
     </div>
   </header>
 
   <section id="sobre">
     <div class="sec-head"><h2>Sobre mim</h2><span class="sub">resumo.txt</span></div>
     <div class="sobre">
-      <div id="sobre-texto"></div>
-      <dl class="fatos" id="fatos"></dl>
+      <div>
+        <p>Passei quase 5 anos no varejo, como repositor e depois como promotor de vendas, visitando 19 supermercados, um município por dia. Coletava informações de estoque, preço, ruptura e concorrência, que a gerência usava nos relatórios de giro e vendas. Foi ali que vi que uma boa decisão depende de um dado bem coletado e bem organizado.</p>
+        <p>Hoje curso Ciência de Dados na Fatec Ourinhos e desenvolvo projetos com SQL (PostgreSQL) para estruturar e consultar dados, Python (pandas, SciPy, statsmodels) para limpeza, análise exploratória e estatística, e Power BI (Power Query e DAX) para dashboards. Em cada projeto, documento o método, as decisões e as limitações.</p>
+        <p>Busco estágio em Análise de Dados, BI ou Engenharia de Dados. Estudo à noite e tenho 6 horas disponíveis durante o dia.</p>
+      </div>
+      <dl class="fatos">
+        <div><dt>Local</dt><dd>Jacarezinho, PR</dd></div>
+        <div><dt>Trabalho</dt><dd>Remoto; híbrido ou presencial na região de Londrina, Ourinhos e Jacarezinho; aberto a mudança para São Paulo ou Curitiba</dd></div>
+        <div><dt>Formação</dt><dd>Tecnólogo em Ciência de Dados, Fatec Ourinhos (conclusão em dez/2028)</dd></div>
+        <div><dt>Experiência</dt><dd>Quase 5 anos no varejo (estoque, preço e ruptura)</dd></div>
+        <div><dt>Idiomas</dt><dd>Português (nativo), Inglês (intermediário, leitura técnica), Espanhol (básico)</dd></div>
+      </dl>
     </div>
   </section>
 
@@ -245,198 +261,131 @@ footer { border-top: 1px solid var(--line); padding-block: 28px 40px; font-famil
     <div class="sec-head"><h2>Habilidades</h2><span class="sub">SELECT * FROM habilidades</span></div>
     <div class="tabela-wrap">
       <table>
-        <thead><tr><th>Ferramenta</th><th>Nível</th><th>Onde usei</th></tr></thead>
-        <tbody id="skills"></tbody>
+        <thead><tr><th>Ferramenta</th><th>Onde usei</th></tr></thead>
+        <tbody>
+          <tr><td>SQL (PostgreSQL e SQLite)</td><td>CTEs, funções de janela, PERCENTILE_CONT e view consolidada (FIIs); agregações e tratamento de nulos (e-commerce, mercado automotivo)</td></tr>
+          <tr><td>Python (pandas)</td><td>Limpeza, análise exploratória e consumo de APIs (Itaú vs CDI, Projeto Integrador II)</td></tr>
+          <tr><td>Power BI</td><td>Dashboards com Power Query e DAX (FIIs, e-commerce, mercado automotivo)</td></tr>
+          <tr><td>Estatística</td><td>Testes de hipótese, correlação e regressão logística com SciPy e statsmodels (Projeto Integrador II)</td></tr>
+          <tr><td>Git e GitHub</td><td>Versionamento e documentação de todos os projetos</td></tr>
+          <tr><td>Excel</td><td>Curso completo de 28,5 h; projeto prático em desenvolvimento</td></tr>
+        </tbody>
       </table>
     </div>
   </section>
 
   <section id="projetos">
-    <div class="sec-head"><h2>Projetos pessoais</h2><span class="sub"></span></div>
-    <div class="projetos" id="projetos-lista"></div>
+    <div class="sec-head"><h2>Projetos</h2><span class="sub">do mais recente ao mais antigo, com código no GitHub</span></div>
+    <div class="projetos">
+
+      <article class="proj destaque">
+        <figure><img src="img/projetos/fiis-alertas.jpg" alt="Aba Alertas do dashboard de fundos imobiliários: DY médio por variação da cota, fundo a fundo" loading="lazy" width="1000" height="573"></figure>
+        <h3>Fundos imobiliários: dividendo alto é bom investimento?</h3>
+        <p>Dados abertos da CVM (jan–set/2026) de 380 fundos negociados em bolsa, modelados em PostgreSQL. Consultas com CTEs, funções de janela e PERCENTILE_CONT, tratamento de outliers, amortizações e grupamentos de cotas, e dashboard em Power BI com 4 abas e screener.</p>
+        <div class="resultado">Resultado: 29 fundos com DY mediano de 0,90% ao mês perderam mais de 5% da cota (retorno total mediano de -0,9%). Os 33 com DY parecido que preservaram a cota tiveram +9,8%.</div>
+        <ul class="tags"><li>SQL</li><li>PostgreSQL</li><li>Power BI</li><li>DAX</li></ul>
+        <div class="links"><a href="https://github.com/Vitor-neia/projeto-fiis-cvm" target="_blank" rel="noopener">Ver código ↗</a><a href="https://github.com/Vitor-neia/projeto-fiis-cvm/blob/main/dashboard/dashboard_fiis.pdf" target="_blank" rel="noopener">Ver dashboard (PDF) ↗</a></div>
+      </article>
+
+      <article class="proj destaque">
+        <figure><img src="img/projetos/pi2-pareto.jpg" alt="Gráfico de Pareto dos ataques por combinação de protocolo e flag" loading="lazy" width="984" height="434"></figure>
+        <h3>Projeto Integrador II: intrusão de rede (grupo de 5)</h3>
+        <p>Análise exploratória e diagnóstica de 25.192 conexões de rede na Fatec Ourinhos. Fiz a codificação em Python da análise: Pareto, Spearman, V de Cramér, Mann-Whitney, qui-quadrado e regressão logística explicativa.</p>
+        <div class="resultado">Resultado: 3 combinações de protocolo × flag concentram 85,4% dos ataques. O ICMP teve o maior efeito isolado (razão de chances de 29,2), e a flag REJ perdeu efeito quando controlada pelas demais variáveis (p = 0,354).</div>
+        <ul class="tags"><li>Python</li><li>pandas</li><li>SciPy</li><li>statsmodels</li></ul>
+        <div class="links"><a href="https://github.com/Vitor-neia/analise-intrusao-rede" target="_blank" rel="noopener">Ver código ↗</a></div>
+      </article>
+
+      <article class="proj">
+        <figure><img src="img/projetos/itau-vs-cdi.jpg" alt="Itaú (ITUB4) e CDI normalizados em base 100 entre ago/2025 e jul/2026" loading="lazy" width="1000" height="500"></figure>
+        <h3>Itaú (ITUB4) × CDI: desempenho, risco e fundamentos</h3>
+        <p>Coleta de dados por duas APIs (yfinance e Banco Central), séries normalizadas em base 100, médias móveis, Bandas de Bollinger e indicadores fundamentalistas.</p>
+        <div class="resultado">Resultado: em 12 meses, o Itaú terminou em 138,0 contra 114,7 do CDI em base 100, com muito mais risco (chegou a 155,8 e devolveu parte do ganho).</div>
+        <ul class="tags"><li>Python</li><li>pandas</li><li>APIs</li><li>Plotly</li></ul>
+        <div class="links"><a href="https://github.com/Vitor-neia/itau-itub4-vs-cdi" target="_blank" rel="noopener">Ver código ↗</a></div>
+      </article>
+
+      <article class="proj">
+        <figure><img src="img/projetos/ecommerce-visao-geral.jpg" alt="Página Visão Geral do dashboard de vendas de e-commerce" loading="lazy" width="1000" height="596"></figure>
+        <h3>Vendas, logística e satisfação em e-commerce</h3>
+        <p>Consultas SQL de faturamento por categoria, região, cliente e meio de pagamento em 5.000 pedidos, e dashboard em Power BI de 3 páginas.</p>
+        <div class="resultado">Resultado: Eletrônicos e Roupas somam cerca de dois terços da receita, e o prazo de entrega não tem relação com a nota de satisfação (correlação ≈ -0,02).</div>
+        <p class="aviso-base">Base sintética (fictícia) do Kaggle, usada para praticar SQL e Power BI. Os resultados não representam uma operação real.</p>
+        <ul class="tags"><li>SQL</li><li>SQLite</li><li>Power BI</li></ul>
+        <div class="links"><a href="https://github.com/Vitor-neia/sql-ecommerce-sales" target="_blank" rel="noopener">Ver código e dashboard ↗</a></div>
+      </article>
+
+      <article class="proj">
+        <h3>Mercado automotivo: o que define o preço de um carro usado?</h3>
+        <p>Consultas SQL sobre uma base de 5.500 veículos (histórico de acidentes, número de donos, manutenção, consumo e potência) e dashboards em Power BI com medidas em DAX.</p>
+        <div class="resultado">Resultado: na base, carros com histórico de acidente valem em média 61% menos (US$ 6,3 mil contra US$ 16,3 mil), e o preço cai a cada dono adicional.</div>
+        <p class="aviso-base">Base sintética (fictícia) do Kaggle, usada para praticar SQL e Power BI. Os resultados não representam o mercado real.</p>
+        <ul class="tags"><li>SQL</li><li>SQLite</li><li>Power BI</li><li>DAX</li></ul>
+        <div class="links"><a href="https://github.com/Vitor-neia/sql-mercado-automotivo" target="_blank" rel="noopener">Ver código e dashboards ↗</a></div>
+      </article>
+
+    </div>
   </section>
 
-  <section id="cursos">
-    <div class="sec-head"><h2>Cursos e certificados</h2><span class="sub">formacao.csv</span></div>
+  <section id="experiencia">
+    <div class="sec-head"><h2>Experiência profissional</h2><span class="sub">varejo, 2021–2026</span></div>
+    <div class="linha-tempo">
+      <article class="item">
+        <div class="topo"><h3>Promotor de vendas</h3><span class="quando">abr/2025 – out/2026</span></div>
+        <p class="onde">Paulinor Comercial de Alimentos · Jacarezinho, PR</p>
+        <ul>
+          <li>Coleta e acompanhamento de informações de estoque, preços, ruptura e concorrência de mais de 30 produtos em 19 supermercados, um município por dia, contribuindo com dados operacionais utilizados pela gerência nos relatórios de giro e vendas.</li>
+          <li>Registro diário das informações em aplicativo mobile; exposição pelo método PEPS para evitar perdas por validade.</li>
+        </ul>
+      </article>
+      <article class="item">
+        <div class="topo"><h3>Repositor</h3><span class="quando">dez/2021 – jan/2025</span></div>
+        <p class="onde">Okilão Supermercado · Jacarezinho, PR</p>
+        <ul>
+          <li>Reposição e controle de estoque de 2 seções de mercearia, com localização de mercadorias em sistema digital.</li>
+          <li>Consulta semanal de relatórios do sistema para acompanhar o fluxo de mercadorias e a necessidade de reposição.</li>
+        </ul>
+      </article>
+    </div>
+  </section>
+
+  <section id="formacao">
+    <div class="sec-head"><h2>Formação e cursos</h2><span class="sub">formacao.csv</span></div>
+    <div class="linha-tempo">
+      <article class="item">
+        <div class="topo"><h3>Tecnologia em Ciência de Dados</h3><span class="quando">ago/2025 – dez/2028</span></div>
+        <p class="onde">Fatec Ourinhos · noturno · disciplinas concluídas: Machine Learning, Algoritmos de Ordenação e Busca, Projeto Integrador II</p>
+      </article>
+    </div>
+    <h3 class="subtitulo">Cursos livres</h3>
     <div class="tabela-wrap">
       <table>
         <thead><tr><th>Curso</th><th>Instituição</th><th>Carga</th><th>Ano</th></tr></thead>
-        <tbody id="cursos-lista"></tbody>
+        <tbody>
+          <tr><td>SQL para Análise de Dados</td><td>Téo Me Why</td><td class="num">30 h</td><td class="num">2026</td></tr>
+          <tr><td>Machine Learning</td><td>Téo Me Why (YouTube)</td><td class="num">—</td><td class="num">2026</td></tr>
+          <tr><td>Python para Análise de Dados</td><td>Udemy</td><td class="num">17 h</td><td class="num">2026</td></tr>
+          <tr><td>Power BI Completo</td><td>Udemy</td><td class="num">10 h</td><td class="num">2026</td></tr>
+          <tr><td>Git e GitHub do Básico ao Avançado</td><td>Udemy</td><td class="num">9,5 h</td><td class="num">2026</td></tr>
+          <tr><td>AWS General Immersion Day</td><td>Amazon Web Services</td><td class="num">—</td><td class="num">2026</td></tr>
+          <tr><td>Excel do Básico ao Avançado</td><td>Udemy</td><td class="num">28,5 h</td><td class="num">2025</td></tr>
+          <tr><td>Python 3, Mundo 1</td><td>Curso em Vídeo</td><td class="num">40 h</td><td class="num">2025</td></tr>
+        </tbody>
       </table>
     </div>
   </section>
 
   <section id="contato">
     <div class="sec-head"><h2>Contato</h2><span class="sub">aberto a estágio e vaga júnior</span></div>
-    <div class="contato" id="contato-lista"></div>
+    <div class="contato">
+      <div class="canal"><p class="rot">E-mail</p><a href="mailto:vitoraugustoneias@gmail.com">vitoraugustoneias@gmail.com</a></div>
+      <div class="canal"><p class="rot">LinkedIn</p><a href="https://www.linkedin.com/in/vitor-augusto-neias-278a91210/" target="_blank" rel="noopener">linkedin.com/in/vitor-augusto-neias-278a91210</a></div>
+      <div class="canal"><p class="rot">GitHub</p><a href="https://github.com/Vitor-neia" target="_blank" rel="noopener">github.com/Vitor-neia</a></div>
+      <div class="canal"><p class="rot">Currículo</p><a href="https://drive.google.com/file/d/1n2J5XXW41C3PUGhksLyvJvGCDCzTsXDA/view" target="_blank" rel="noopener">Abrir em PDF ↗</a></div>
+    </div>
   </section>
 
-  <footer id="rodape"></footer>
+  <footer>© 2026 Vitor Augusto Neias · Feito com HTML e CSS</footer>
 </div>
-
-<script>
-/* ============================================================
-   EDITE AQUI. Tudo que aparece na página vem deste bloco.
-   ============================================================ */
-const PERFIL = {
-  nome: "Vitor Augusto Neias",
-  cargo: "Dados · Estágio / Vaga júnior",
-  resumo: "Estudante de Ciência de Dados na Fatec Ourinhos. Transformo bases de dados confusas em respostas claras para quem precisa decidir, com SQL, Python e Power BI.",
-  sobre: [
-    "Passei cinco anos no varejo, como repositor e depois como promotor de vendas atendendo 19 supermercados. Coletava todos os dias dados de estoque, preço, ruptura e concorrência, e foi ali que vi que uma boa decisão depende de dado bem organizado.",
-    "Hoje curso Ciência de Dados na Fatec Ourinhos e desenvolvo projetos de ponta a ponta: SQL (PostgreSQL) para estruturar e consultar dados, Python (Pandas, SciPy, statsmodels) para limpeza, análise exploratória e estatística, e Power BI (DAX e Power Query) para dashboards com KPIs.",
-    "Busco um estágio em Análise de Dados, BI ou Engenharia de Dados. Estudo à noite e tenho disponibilidade para estágio de 6 h durante o dia, remoto, híbrido ou presencial."
-  ],
-  fatos: [
-    ["Local", "Jacarezinho, PR"],
-    ["Formação", "Tecnólogo em Ciência de Dados, Fatec Ourinhos (conclusão em dez/2028)"],
-    ["Experiência", "5 anos no varejo com dados de estoque, preço e ruptura"],
-    ["Idiomas", "Português (nativo), Inglês (intermediário), Espanhol (básico a intermediário)"],
-    ["Busca", "Estágio em Análise de Dados, BI ou Engenharia de Dados"]
-  ],
-  linkedin: "https://www.linkedin.com/in/vitor-augusto-neias-278a91210/",
-  github: "https://github.com/Vitor-neia",
-  email: "vitoraugustoneias@gmail.com",
-  /* Caminho da sua foto no site publicado, por exemplo "foto.jpg". Deixe "" para usar o seletor de prévia. */
-  FOTO_URL: "img/foto-perfil.jpeg",
-  habilidades: [
-    ["SQL (PostgreSQL e SQLite)", 3, "JOINs, CTEs, funções de janela e PERCENTILE_CONT (FIIs, e-commerce, mercado automotivo)"],
-    ["Python (Pandas)", 3, "Limpeza, análise exploratória e consumo de APIs (Itaú vs CDI, Projeto Integrador II)"],
-    ["Power BI", 3, "Dashboards com DAX e Power Query (FIIs, e-commerce, mercado automotivo)"],
-    ["Estatística", 3, "Testes de hipótese, correlação e regressão logística com SciPy e statsmodels (Projeto Integrador II)"],
-    ["Excel", 4, "Tabelas dinâmicas, fórmulas e painéis"],
-    ["Git e GitHub", 2, "Versionamento e documentação de todos os projetos"]
-  ],
-  projetos: [
-    {
-      titulo: "Fundos Imobiliários: DY alto significa bom investimento?",
-      texto: "Análise dos fundos imobiliários negociados na bolsa com dados abertos da CVM. Modelagem e consultas em PostgreSQL (CTEs, window functions, view consolidada), tratamento de outliers, amortizações e grupamentos de cotas, e dashboard em Power BI com 4 abas e screener de fundos.",
-      resultado: "Resultado: 29 fundos tiveram DY mediano de 0,90% ao mês, mas perderam mais de 5% do valor da cota, com retorno total mediano de -0,9%. Os 33 com DY parecido (mediana de 0,97%) que preservaram a cota tiveram +9,8%.",
-      tags: ["SQL", "PostgreSQL", "Power BI", "DAX"],
-      links: [["Ver código", "https://github.com/Vitor-neia/projeto-fiis-cvm"], ["Ver dashboard (PDF)", "https://github.com/Vitor-neia/projeto-fiis-cvm/blob/main/dashboard/dashboard_fiis.pdf"]]
-    },
-    {
-      titulo: "Projeto Integrador II: Análise Diagnóstica de Intrusão de Rede",
-      texto: "Projeto em grupo da Fatec Ourinhos: análise exploratória e diagnóstica de 25.192 conexões de rede para entender o que diferencia o tráfego normal de um ataque. Pareto, correlação de Spearman, V de Cramér, Mann-Whitney, regressão logística explicativa, Ishikawa e 5 Porquês.",
-      resultado: "Resultado: 3 de 12 combinações protocolo × flag concentram 85,4% dos ataques. O ICMP teve o maior efeito isolado (odds ratio de 29,2), e a flag REJ perdeu efeito quando controlada pelas demais variáveis (p = 0,354).",
-      tags: ["Python", "Pandas", "SciPy", "statsmodels", "Estatística"],
-      links: [["Ver código", "https://github.com/Vitor-neia/analise-intrusao-rede"]]
-    },
-    {
-      titulo: "Análise de vendas de e-commerce",
-      texto: "Projeto em SQL para consultas de negócios em um banco de dados de vendas e-commerce. Os gráficos e relatórios visuais foram acoplados como um complemento de Business Intelligence para traduzir resultados e auxiliar nas tomadas de decisões.",
-      resultado: "Resultado: em 5.000 pedidos (R$ 5,1 mi, ticket médio de R$ 1.021,96), Eletrônicos e Roupas somam cerca de dois terços da receita, e o prazo de entrega (~6 dias) não tem relação com a nota de satisfação (correlação ≈ -0,02).",
-      tags: ["SQL", "Power BI"],
-      links: [["Ver código", "https://github.com/Vitor-neia/sql-ecommerce-sales"], ["Ver relatório", "https://app.powerbi.com/links/EKkMwvyfb7?ctid=cf72e2bd-7a2b-4783-bdeb-39d57b07f76f&pbi_source=linkShare"]]
-    },
-    {
-      titulo: "Análise de Desempenho e Indicadores - Itaú Unibanco (ITUB4)",
-      texto: "Este projeto é uma análise financeira aprofundada das ações do Itaú (ITUB4), estruturada para cobrir três pilares essenciais do mercado financeiro: Análise Técnica, Rentabilidade Comparada e Análise Fundamentalista.",
-      resultado: "Resultado: em 12 meses, o Itaú terminou em 138,0 contra 114,7 do CDI em base 100, mas com muito mais risco (chegou a 155,8 e devolveu parte do ganho). ROE de 21,59% e P/L de ≈ 10x.",
-      tags: ["Python", "NumPy", "Seaborn", "Matplotlib", "Plotly", "APIs"],
-      links: [["Ver código", "https://github.com/Vitor-neia/itau-itub4-vs-cdi"]]
-    },
-    {
-      titulo: "Análise Estratégica do Mercado Automotivo",
-      texto: "Consultas SQL sobre uma base de 5.500 veículos para entender o que define o preço de venda: histórico de acidentes, número de donos, manutenção, consumo e potência. Tratamento de nulos direto nas queries e dashboards em Power BI com medidas em DAX.",
-      resultado: "Resultado: carros com histórico de acidente valem em média 61% menos (US$ 6,3 mil contra US$ 16,3 mil), e o preço cai a cada dono adicional. Já a manutenção muda o preço em só ~11%.",
-      tags: ["SQL", "SQLite", "Power BI", "DAX"],
-      links: [["Ver código", "https://github.com/Vitor-neia/sql-mercado-automotivo"]]
-    }
-  ],
-  cursos: [
-    ["Aprenda SQL para Análise de Dados", "Teo me Why", "30 h", "2026"],
-    ["Python para Análise de Dados", "Udemy", "17 h", "2026"],
-    ["Power BI do básico ao avançado", "Udemy", "10 h", "2026"],
-    ["Excel do Básico ao Avançado", "Udemy", "28,5 h", "2025"],
-    ["Git e GitHub do Básico ao Avançado", "Udemy", "9,5 h", "2026"],
-    ["Python 3, Mundo 1", "Curso em Vídeo", "40 h", "2025"]
-  ]
-};
-/* ============================================================ */
-
-function h(tag, props, ...kids) {
-  const el = document.createElement(tag);
-  for (const k in (props || {})) {
-    if (k === "class") el.className = props[k];
-    else if (k === "text") el.textContent = props[k];
-    else el.setAttribute(k, props[k]);
-  }
-  kids.flat().forEach(c => { if (c != null) el.append(c.nodeType ? c : document.createTextNode(c)); });
-  return el;
-}
-const $ = id => document.getElementById(id);
-const ext = (a) => { a.target = "_blank"; a.rel = "noopener"; return a; };
-
-document.title = PERFIL.nome + " | Portfólio de Dados";
-$("marca").textContent = PERFIL.nome.toLowerCase().replace(/\s+/g, ".") + " / dados";
-$("cargo").textContent = PERFIL.cargo;
-$("nome").textContent = PERFIL.nome;
-$("resumo").textContent = PERFIL.resumo;
-$("btn-linkedin").href = PERFIL.linkedin;
-$("btn-github").href = PERFIL.github;
-$("iniciais").textContent = PERFIL.nome.split(/\s+/).filter(Boolean).slice(0, 2).map(p => p[0].toUpperCase()).join("");
-
-PERFIL.sobre.forEach(t => $("sobre-texto").append(h("p", { text: t })));
-PERFIL.fatos.forEach(([k, v]) => $("fatos").append(h("div", null, h("dt", { text: k }), h("dd", { text: v }))));
-
-PERFIL.habilidades.forEach(([nome, nivel, uso]) => {
-  const barras = h("span", { class: "nivel", role: "img", "aria-label": "Nível " + nivel + " de 5" });
-  for (let i = 1; i <= 5; i++) barras.append(h("i", { class: i <= nivel ? "on" : "" }));
-  $("skills").append(h("tr", null, h("td", { text: nome }), h("td", null, barras), h("td", { text: uso })));
-});
-
-PERFIL.projetos.forEach(p => {
-  const links = h("div", { class: "links" });
-  p.links.forEach(([rot, url]) => links.append(ext(h("a", { href: url, text: rot + " ↗" }))));
-  $("projetos-lista").append(h("article", { class: "proj" },
-    h("h3", { text: p.titulo }),
-    h("p", { text: p.texto }),
-    h("div", { class: "resultado", text: p.resultado }),
-    h("ul", { class: "tags" }, p.tags.map(t => h("li", { text: t }))),
-    links));
-});
-
-PERFIL.cursos.forEach(([c, inst, carga, ano]) => {
-  $("cursos-lista").append(h("tr", null, h("td", { text: c }), h("td", { text: inst }), h("td", { class: "num", text: carga }), h("td", { class: "num", text: ano })));
-});
-
-$("contato-lista").append(
-  h("div", { class: "canal" }, h("p", { class: "rot", text: "LinkedIn" }), ext(h("a", { href: PERFIL.linkedin, text: PERFIL.linkedin.replace("https://www.", "") }))),
-  h("div", { class: "canal" }, h("p", { class: "rot", text: "GitHub" }), ext(h("a", { href: PERFIL.github, text: PERFIL.github.replace("https://", "") }))),
-  h("div", { class: "canal" }, h("p", { class: "rot", text: "E-mail" }), h("span", { class: "txt", text: PERFIL.email }))
-);
-$("rodape").textContent = "© " + new Date().getFullYear() + " " + PERFIL.nome + " · Feito com HTML e CSS";
-
-/* Foto: usa FOTO_URL se existir; senão, deixa escolher uma imagem para prévia */
-const img = $("foto-img"), vazio = $("foto-vazio");
-function mostrarFoto(src) { img.src = src; img.alt = "Foto de " + PERFIL.nome; img.hidden = false; vazio.hidden = true; }
-if (PERFIL.FOTO_URL) {
-  mostrarFoto(PERFIL.FOTO_URL);
-  $("foto-input").disabled = true;
-  document.querySelector(".dica-foto").hidden = true;
-} else {
-  try { const salva = localStorage.getItem("portfolio-foto"); if (salva) mostrarFoto(salva); } catch (e) {}
-  $("foto-input").addEventListener("change", ev => {
-    const arq = ev.target.files && ev.target.files[0];
-    if (!arq) return;
-    const leitor = new FileReader();
-    leitor.onload = () => {
-      const tmp = new Image();
-      tmp.onload = () => {
-        const w = 640, esc = Math.min(1, w / tmp.width);
-        const c = document.createElement("canvas");
-        c.width = Math.round(tmp.width * esc); c.height = Math.round(tmp.height * esc);
-        c.getContext("2d").drawImage(tmp, 0, 0, c.width, c.height);
-        const url = c.toDataURL("image/jpeg", 0.85);
-        mostrarFoto(url);
-        try { localStorage.setItem("portfolio-foto", url); } catch (e) {}
-      };
-      tmp.src = leitor.result;
-    };
-    leitor.readAsDataURL(arq);
-  });
-}
-</script>
 </body>
 </html>
