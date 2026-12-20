@@ -193,6 +193,15 @@ footer { border-top: 1px solid var(--line); padding-block: 28px 40px; font-famil
 .proj figure img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: contain; }
 .proj .aviso-base { font-family: var(--font-mono); font-size: 12px; color: var(--muted); border-left: 3px solid var(--line); padding: 2px 0 2px 10px; margin: 0; }
 .proj.destaque { border-color: var(--accent); }
+.proj .origem { font-family: var(--font-mono); font-size: 12px; margin: 0; color: var(--fg); }
+.proj .origem::before { content: ""; display: inline-block; width: 8px; height: 8px; margin-right: 8px; vertical-align: 1px; background: var(--accent); }
+.proj .origem.sintetica::before { background: transparent; border: 1px solid var(--muted); }
+.proj .origem.outra::before { background: var(--muted); }
+.proj .status { font-family: var(--font-mono); font-size: 13px; color: var(--fg); border: 1px dashed var(--line); padding: 8px 10px; }
+.varejo { background: var(--surface); border: 1px solid var(--accent); padding: 18px 22px; margin-bottom: 16px; }
+.varejo h3 { font-family: var(--font-display); font-size: 1.15rem; margin: 0 0 8px; }
+.varejo p { margin: 0 0 8px; max-width: 75ch; }
+.varejo p:last-child { margin-bottom: 0; }
 
 /* Experiência e formação */
 .linha-tempo { display: grid; gap: 16px; }
@@ -225,7 +234,7 @@ footer { border-top: 1px solid var(--line); padding-block: 28px 40px; font-famil
     <div>
       <p class="eyebrow">Dados · Estágio / Vaga júnior</p>
       <h1>Vitor Augusto Neias</h1>
-      <p class="lead">Estudante de Ciência de Dados na Fatec Ourinhos. Uso SQL, Python e Power BI para responder perguntas de negócio com dados reais, e trago quase 5 anos de experiência no varejo.</p>
+      <p class="lead">Estudante de Ciência de Dados na Fatec Ourinhos. Uso SQL, Python e Power BI para responder perguntas de negócio. Meus principais projetos usam dados públicos da CVM e da ANP, e trago quase 5 anos de experiência no varejo.</p>
       <div class="botoes">
         <a class="btn primario" href="https://drive.google.com/file/d/1n2J5XXW41C3PUGhksLyvJvGCDCzTsXDA/view" target="_blank" rel="noopener">Baixar currículo (PDF) ↗</a>
         <a class="btn" href="https://www.linkedin.com/in/vitor-augusto-neias-278a91210/" target="_blank" rel="noopener">LinkedIn ↗</a>
@@ -263,23 +272,25 @@ footer { border-top: 1px solid var(--line); padding-block: 28px 40px; font-famil
       <table>
         <thead><tr><th>Ferramenta</th><th>Onde usei</th></tr></thead>
         <tbody>
-          <tr><td>SQL (PostgreSQL e SQLite)</td><td>CTEs, funções de janela, PERCENTILE_CONT e view consolidada (FIIs); modelo em estrela, JOINs e funções de janela (e-commerce); agregações e tratamento de nulos (mercado automotivo)</td></tr>
-          <tr><td>Python (pandas)</td><td>Limpeza, análise exploratória e consumo de APIs (Itaú vs CDI, Projeto Integrador II); carga do banco e testes com pytest (e-commerce)</td></tr>
+          <tr><td>SQL (PostgreSQL e SQLite)</td><td>CTEs, funções de janela, PERCENTILE_CONT e view consolidada (FIIs); agregações e tratamento de nulos (mercado automotivo); modelo em estrela e funções de janela (e-commerce, em estudo)</td></tr>
+          <tr><td>Python (pandas)</td><td>Pipeline em módulos com logging, tratamento de erros, regras de qualidade e testes com pytest (ANP); limpeza, análise exploratória e consumo de APIs (Itaú vs CDI, Projeto Integrador II)</td></tr>
+          <tr><td>Engenharia de dados</td><td>Ingestão com controle por hash, camadas Bronze e Silver em Parquet, tabela de controle no PostgreSQL e Docker Compose (ANP, em construção)</td></tr>
           <tr><td>Power BI</td><td>Dashboards com Power Query e DAX (FIIs, e-commerce, mercado automotivo)</td></tr>
           <tr><td>Estatística</td><td>Testes de hipótese, correlação e regressão logística com SciPy e statsmodels (Projeto Integrador II)</td></tr>
           <tr><td>Git e GitHub</td><td>Versionamento e documentação de todos os projetos</td></tr>
-          <tr><td>Excel</td><td>Curso completo de 28,5 h; projeto prático em desenvolvimento</td></tr>
+          <tr><td>Excel</td><td>Curso completo de 28,5 h (ainda sem projeto publicado)</td></tr>
         </tbody>
       </table>
     </div>
   </section>
 
   <section id="projetos">
-    <div class="sec-head"><h2>Projetos</h2><span class="sub">do mais recente ao mais antigo, com código no GitHub</span></div>
+    <div class="sec-head"><h2>Projetos</h2><span class="sub">em ordem de relevância, com código no GitHub</span></div>
     <div class="projetos">
 
       <article class="proj destaque">
         <figure><img src="img/projetos/fiis-alertas.jpg" alt="Aba Alertas do dashboard de fundos imobiliários: DY médio por variação da cota, fundo a fundo" loading="lazy" width="1000" height="573"></figure>
+        <p class="origem">Dados públicos reais · CVM</p>
         <h3>Fundos imobiliários: dividendo alto é bom investimento?</h3>
         <p>Dados abertos da CVM (jan–set/2026) de 380 fundos negociados em bolsa, modelados em PostgreSQL. Consultas com CTEs, funções de janela e PERCENTILE_CONT, tratamento de outliers, amortizações e grupamentos de cotas, e dashboard em Power BI com 4 abas e screener.</p>
         <div class="resultado">Resultado: 29 fundos com DY mediano de 0,90% ao mês perderam mais de 5% da cota (retorno total mediano de -0,9%). Os 33 com DY parecido que preservaram a cota tiveram +9,8%.</div>
@@ -288,7 +299,18 @@ footer { border-top: 1px solid var(--line); padding-block: 28px 40px; font-famil
       </article>
 
       <article class="proj destaque">
+        <p class="origem">Dados públicos reais · ANP</p>
+        <h3>Pipeline de preços de combustíveis da ANP</h3>
+        <p>Série semanal de preços de combustíveis por estado desde 2013 (117.220 linhas). Ingestão em Python com hash SHA-256 para não reprocessar arquivo repetido e registro de cada execução numa tabela de controle no PostgreSQL, em Docker Compose. Camada Silver em Parquet com padronização, conversão de tipos, remoção de duplicatas e 10 regras de qualidade (8 bloqueantes e 2 de alerta).</p>
+        <div class="resultado">10 testes com pytest e 9 problemas dos dados documentados com a decisão tomada. Exemplo: as semanas sem pesquisa da ANP ficam registradas, sem interpolação.</div>
+        <p class="status">Em construção: camadas Bronze e Silver prontas. Camada Gold e carga analítica no PostgreSQL ainda pendentes.</p>
+        <ul class="tags"><li>Python</li><li>pandas</li><li>PostgreSQL</li><li>Parquet</li><li>pytest</li><li>Docker</li></ul>
+        <div class="links"><a href="https://github.com/Vitor-neia/pipeline-precos-combustivel-anp" target="_blank" rel="noopener">Ver código ↗</a></div>
+      </article>
+
+      <article class="proj destaque">
         <figure><img src="img/projetos/pi2-pareto.jpg" alt="Gráfico de Pareto dos ataques por combinação de protocolo e flag" loading="lazy" width="984" height="434"></figure>
+        <p class="origem">Base pública no Kaggle · disponibilizada pelo professor</p>
         <h3>Projeto Integrador II: intrusão de rede (grupo de 5)</h3>
         <p>Análise exploratória e diagnóstica de 25.192 conexões de rede na Fatec Ourinhos. Fiz a codificação em Python da análise: Pareto, Spearman, V de Cramér, Mann-Whitney, qui-quadrado e regressão logística explicativa.</p>
         <div class="resultado">Resultado: 3 combinações de protocolo × flag concentram 85,4% dos ataques. O ICMP teve o maior efeito isolado (razão de chances de 29,2), e a flag REJ perdeu efeito quando controlada pelas demais variáveis (p = 0,354).</div>
@@ -298,6 +320,7 @@ footer { border-top: 1px solid var(--line); padding-block: 28px 40px; font-famil
 
       <article class="proj">
         <figure><img src="img/projetos/itau-vs-cdi.jpg" alt="Itaú (ITUB4) e CDI normalizados em base 100 entre ago/2025 e jul/2026" loading="lazy" width="1000" height="500"></figure>
+        <p class="origem">Dados públicos de mercado · yfinance e Banco Central</p>
         <h3>Itaú (ITUB4) × CDI: desempenho, risco e fundamentos</h3>
         <p>Coleta de dados por duas APIs (yfinance e Banco Central), séries normalizadas em base 100, médias móveis, Bandas de Bollinger e indicadores fundamentalistas.</p>
         <div class="resultado">Resultado: em 12 meses, o Itaú terminou em 138,0 contra 114,7 do CDI em base 100, com muito mais risco (chegou a 155,8 e devolveu parte do ganho).</div>
@@ -307,6 +330,7 @@ footer { border-top: 1px solid var(--line); padding-block: 28px 40px; font-famil
 
       <article class="proj">
         <figure><img src="img/projetos/ecommerce-visao-geral.jpg" alt="Página Visão Geral do dashboard de vendas de e-commerce" loading="lazy" width="1000" height="596"></figure>
+        <p class="origem sintetica">Base sintética · Kaggle</p>
         <h3>Vendas, logística e satisfação em e-commerce</h3>
         <p>5.000 pedidos reorganizados em modelo estrela no SQLite (uma tabela fato e quatro dimensões). Oito consultas com JOINs, CTEs e funções de janela (RANK, ROW_NUMBER, NTILE, LAG e soma acumulada), conferidas por 11 testes com pytest no GitHub Actions, e dashboard em Power BI de 3 páginas.</p>
         <div class="resultado">Resultado: a consulta de qualidade mostrou que a base é gerada (um pedido por dia durante 14 anos, com datas até 2035). Eletrônicos lidera a receita nas 4 regiões, e o prazo de entrega não tem relação com a nota (correlação de -0,018).</div>
@@ -316,6 +340,7 @@ footer { border-top: 1px solid var(--line); padding-block: 28px 40px; font-famil
       </article>
 
       <article class="proj">
+        <p class="origem sintetica">Base sintética · Kaggle</p>
         <h3>Mercado automotivo: o que define o preço de um carro usado?</h3>
         <p>Consultas SQL sobre uma base de 5.500 veículos (histórico de acidentes, número de donos, manutenção, consumo e potência) e dashboards em Power BI com medidas em DAX.</p>
         <div class="resultado">Resultado: na base, carros com histórico de acidente valem em média 61% menos (US$ 6,3 mil contra US$ 16,3 mil), e o preço cai a cada dono adicional.</div>
@@ -329,6 +354,11 @@ footer { border-top: 1px solid var(--line); padding-block: 28px 40px; font-famil
 
   <section id="experiencia">
     <div class="sec-head"><h2>Experiência profissional</h2><span class="sub">varejo, 2021–2026</span></div>
+    <div class="varejo">
+      <h3>O que levo do varejo para dados</h3>
+      <p>Acompanhei no dia a dia os indicadores que um time de dados de varejo analisa: ruptura, estoque, validade, preço da concorrência e giro. Vi como esses dados nascem: coletados na loja, registrados em aplicativo e usados pela gerência nos relatórios.</p>
+      <p>Por isso me preocupo com a qualidade do dado desde a coleta, e é isso que procuro aplicar nos projetos, como nas regras de qualidade do pipeline da ANP.</p>
+    </div>
     <div class="linha-tempo">
       <article class="item">
         <div class="topo"><h3>Promotor de vendas</h3><span class="quando">abr/2025 – out/2026</span></div>
@@ -336,6 +366,7 @@ footer { border-top: 1px solid var(--line); padding-block: 28px 40px; font-famil
         <ul>
           <li>Coleta e acompanhamento de informações de estoque, preços, ruptura e concorrência de mais de 30 produtos em 19 supermercados, um município por dia, contribuindo com dados operacionais utilizados pela gerência nos relatórios de giro e vendas.</li>
           <li>Registro diário das informações em aplicativo mobile; exposição pelo método PEPS para evitar perdas por validade.</li>
+          <li>Contato entre indústria, lojas e gerência para acompanhar as demandas do ponto de venda.</li>
         </ul>
       </article>
       <article class="item">
@@ -343,6 +374,7 @@ footer { border-top: 1px solid var(--line); padding-block: 28px 40px; font-famil
         <p class="onde">Okilão Supermercado · Jacarezinho, PR</p>
         <ul>
           <li>Reposição e controle de estoque de 2 seções de mercearia, com localização de mercadorias em sistema digital.</li>
+          <li>Monitoramento de validade, avarias e necessidade de reposição para manter a disponibilidade dos produtos.</li>
           <li>Consulta semanal de relatórios do sistema para acompanhar o fluxo de mercadorias e a necessidade de reposição.</li>
         </ul>
       </article>
